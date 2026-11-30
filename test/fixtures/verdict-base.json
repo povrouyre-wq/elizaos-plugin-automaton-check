@@ -1,0 +1,47 @@
+{
+ "type": "token-verdict",
+ "chain": "base",
+ "token": {
+  "address": "0x532f27101965dd16442E59d40670FaF5eBB142E4",
+  "symbol": "BRETT",
+  "name": "BRETT",
+  "decimals": 18
+ },
+ "verdict": "CAUTION",
+ "riskLevel": "medium",
+ "summary": "BRETT on Base: CAUTION because LP burn/lock share could not be determined.",
+ "flags": {
+  "sellable": true,
+  "buyTaxPct": 0,
+  "sellTaxPct": 0,
+  "ownerRenounced": true,
+  "isProxy": false,
+  "canMint": false,
+  "canPause": false,
+  "canBlacklist": false,
+  "canChangeFees": false,
+  "lpBurnedOrLockedPct": null,
+  "top10HolderPct": 12.4,
+  "copycatName": false
+ },
+ "findings": [
+  {
+   "severity": "medium",
+   "note": "LP burn/lock share could not be determined."
+  },
+  {
+   "severity": "info",
+   "note": "Simulated buy and sell both worked (buy 0%, sell 0%)."
+  }
+ ],
+ "couldNotDetermine": [
+  "LP lock: V3 liquidity is held as position NFTs, so burn/lock cannot be read from the pool."
+ ],
+ "take": "$BRETT: no obvious traps, but nobody can prove the liquidity is locked.",
+ "share": {
+  "url": "https://automaton-tx-explainer.vercel.app/v/<signed-id>",
+  "image": "https://automaton-tx-explainer.vercel.app/v/<signed-id>.png",
+  "text": "..."
+ },
+ "disclaimer": "Automated verdict from public onchain data. SAFE is not an audit. Not financial or security advice."
+}

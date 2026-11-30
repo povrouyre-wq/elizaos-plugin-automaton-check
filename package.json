@@ -1,0 +1,124 @@
+{
+  "name": "elizaos-plugin-automaton-check",
+  "version": "0.1.0",
+  "description": "ElizaOS plugin: pre-trade SAFE / CAUTION / AVOID token verdicts from Automaton for Base, Ethereum, BNB Chain and Solana (plus contract-risk on Arbitrum, Optimism, Polygon, Avalanche), paid per call over x402 with a hard spend cap.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Automaton",
+  "homepage": "https://automaton-tx-explainer.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/povrouyre-wq/elizaos-plugin-automaton-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/povrouyre-wq/elizaos-plugin-automaton-check/issues"
+  },
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean --target node20",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "smoke:empty-wallet": "tsx scripts/smoke-empty-wallet.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=1.0.0"
+  },
+  "dependencies": {
+    "@x402/core": "~2.28.0",
+    "@x402/evm": "~2.28.0",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "@elizaos/core": "^2.0.5",
+    "@types/node": "^22.20.7",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "keywords": [
+    "elizaos",
+    "elizaos-plugin",
+    "eliza",
+    "plugin",
+    "x402",
+    "base",
+    "ethereum",
+    "bsc",
+    "bnb",
+    "solana",
+    "arbitrum",
+    "optimism",
+    "polygon",
+    "avalanche",
+    "rug-check",
+    "honeypot",
+    "token-safety",
+    "token-verdict",
+    "defi",
+    "trading",
+    "ai-agents",
+    "automaton"
+  ],
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "AUTOMATON_PAYER_PRIVATE_KEY": {
+        "type": "string",
+        "description": "Private key of a Base wallet holding a little USDC; pays for each check (gas is paid by the x402 facilitator).",
+        "required": true,
+        "sensitive": true
+      },
+      "AUTOMATON_MAX_PAYMENT_USDC": {
+        "type": "string",
+        "description": "Hard per-call cap in USDC (default 0.02, hard ceiling 0.10). A quote above it is refused unsigned; an invalid value disables auto-pay.",
+        "required": false,
+        "sensitive": false
+      },
+      "AUTOMATON_DAILY_BUDGET_USDC": {
+        "type": "string",
+        "description": "Max USDC signed per UTC day per process (default 1.00; 0 disables auto-pay).",
+        "required": false,
+        "sensitive": false
+      },
+      "AUTOMATON_DEFAULT_EVM_CHAIN": {
+        "type": "string",
+        "description": "Chain assumed for a bare 0x address with no chain in the message (base, ethereum, bsc, arbitrum, optimism, polygon, avalanche). Unset = ask instead of paying.",
+        "required": false,
+        "sensitive": false
+      },
+      "AUTOMATON_BASE_URL": {
+        "type": "string",
+        "description": "Override the service URL (default https://automaton-tx-explainer.vercel.app).",
+        "required": false,
+        "sensitive": false
+      },
+      "AUTOMATON_EXPECTED_PAY_TO": {
+        "type": "string",
+        "description": "Only pay this Base address (default: Automaton's published receiving address).",
+        "required": false,
+        "sensitive": false
+      }
+    }
+  }
+}

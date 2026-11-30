@@ -1,0 +1,25 @@
+{
+ "riskLevel": "medium",
+ "heuristicScore": 5,
+ "sourcify": {
+  "contract": {
+   "verified": true
+  }
+ },
+ "proxy": {
+  "standard": "EIP-1967"
+ },
+ "ownerType": "eoa",
+ "capabilities": {
+  "mint": [
+   "mint(address,uint256)"
+  ]
+ },
+ "findings": [
+  {
+   "severity": "medium",
+   "note": "Mint function present"
+  }
+ ],
+ "disclaimer": "..."
+}

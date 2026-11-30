@@ -1,0 +1,62 @@
+{
+ "type": "token-verdict",
+ "chain": "solana",
+ "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+ "token": {
+  "symbol": "Bonk",
+  "name": "Bonk",
+  "decimals": 5
+ },
+ "verdict": "CAUTION",
+ "riskLevel": "medium",
+ "summary": "Bonk on Solana: CAUTION because metadata is mutable, so the name, symbol and image can still be changed.",
+ "take": "$Bonk: no smoking gun, but the name and logo can still be swapped overnight.",
+ "flags": {
+  "mintAuthorityActive": false,
+  "freezeAuthorityActive": false,
+  "metadataMutable": true,
+  "permanentDelegate": false,
+  "transferHook": false,
+  "transferFeePct": 0,
+  "nonTransferable": false,
+  "pausable": false,
+  "top10HolderPct": null,
+  "largestWalletPct": null,
+  "liquidityUsd": 743855,
+  "lpBurnedOrLockedPct": null,
+  "pumpfun": null,
+  "officialIssuerMint": false,
+  "copycatName": false
+ },
+ "findings": [
+  {
+   "severity": "medium",
+   "note": "Metadata is mutable, so the name, symbol and image can still be changed."
+  },
+  {
+   "severity": "medium",
+   "note": "LP burn/lock share could not be determined."
+  }
+ ],
+ "liquidity": {
+  "source": "dexscreener",
+  "poolCount": 30,
+  "totalUsd": 743855,
+  "pools": [
+   {
+    "dex": "orca wp",
+    "pairedWith": "SOL",
+    "liquidityUsd": 209771
+   }
+  ]
+ },
+ "share": {
+  "url": "https://automaton-tx-explainer.vercel.app/v/<signed-id>",
+  "image": "https://automaton-tx-explainer.vercel.app/v/<signed-id>.png",
+  "text": "..."
+ },
+ "couldNotDetermine": [
+  "LP burn/lock: for non-pump.fun tokens the pools are mostly concentrated-liquidity..."
+ ],
+ "disclaimer": "Automated verdict from public Solana data. No sell simulation. SAFE is not an audit. Not financial or security advice."
+}

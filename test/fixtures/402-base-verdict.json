@@ -1,0 +1,197 @@
+{
+ "x402Version": 2,
+ "error": "Payment required",
+ "resource": {
+  "url": "https://automaton-tx-explainer.vercel.app/v1/base/verdict",
+  "description": "Use when: should I buy this Base token (quick SAFE / CAUTION / AVOID)? SAFE, CAUTION or AVOID for this Base token, plus sellable, buy/sell tax, owner renounced, proxy, mint/pause/blacklist/fee, LP burned or locked %, top 10 holders excluding pools and burn, and a copycat-of-a-major-token flag, plus a one-line take and share card (share.url, share.image). Same honeypot sim, contract-risk scan and holder/LP reads. No pool, not a token, or an inconclusive sim is not charged.",
+  "mimeType": "application/json",
+  "serviceName": "Base Quick Token Verdict (SAFE / CAUTION / AVOID)",
+  "tags": [
+   "verdict",
+   "honeypot",
+   "tax",
+   "holders",
+   "lp",
+   "rug",
+   "base",
+   "memecoin",
+   "security",
+   "crypto"
+  ]
+ },
+ "accepts": [
+  {
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "amount": "20000",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "payTo": "0x679af3a893eDd0AeF4ac4c7776Ba581b238C0717",
+   "maxTimeoutSeconds": 300,
+   "extra": {
+    "name": "USD Coin",
+    "version": "2"
+   }
+  },
+  {
+   "scheme": "exact",
+   "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+   "amount": "20000",
+   "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "payTo": "FLkTRdUZtrDNi1qH9RHsAAR1AP5YaD324WUVEEnyYpCx",
+   "maxTimeoutSeconds": 300,
+   "extra": {
+    "feePayer": "CjNFTjvBhbJJd2B5ePPMHRLx1ELZpa8dwQgGL727eKww"
+   }
+  }
+ ],
+ "extensions": {
+  "builder-code": {
+   "info": {
+    "a": "bc_a1qq0mzd"
+   },
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,32}$",
+      "description": "App builder code"
+     },
+     "w": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,32}$",
+      "description": "Wallet builder code"
+     },
+     "s": {
+      "type": "array",
+      "maxItems": 11,
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9_]{1,32}$"
+      },
+      "description": "Service builder codes"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "bazaar": {
+   "info": {
+    "input": {
+     "type": "http",
+     "method": "GET",
+     "queryParams": {
+      "token": "0x532f27101965dd16442E59d40670FaF5eBB142E4"
+     }
+    },
+    "output": {
+     "type": "json",
+     "example": {
+      "type": "token-verdict",
+      "chain": "base",
+      "token": {
+       "address": "0x532f27101965dd16442E59d40670FaF5eBB142E4",
+       "symbol": "BRETT",
+       "name": "BRETT",
+       "decimals": 18
+      },
+      "verdict": "CAUTION",
+      "riskLevel": "medium",
+      "summary": "BRETT on Base: CAUTION because LP burn/lock share could not be determined.",
+      "flags": {
+       "sellable": true,
+       "buyTaxPct": 0,
+       "sellTaxPct": 0,
+       "ownerRenounced": true,
+       "isProxy": false,
+       "canMint": false,
+       "canPause": false,
+       "canBlacklist": false,
+       "canChangeFees": false,
+       "lpBurnedOrLockedPct": null,
+       "top10HolderPct": 12.4,
+       "copycatName": false
+      },
+      "findings": [
+       {
+        "severity": "medium",
+        "note": "LP burn/lock share could not be determined."
+       },
+       {
+        "severity": "info",
+        "note": "Simulated buy and sell both worked (buy 0%, sell 0%)."
+       }
+      ],
+      "couldNotDetermine": [
+       "LP lock: V3 liquidity is held as position NFTs, so burn/lock cannot be read from the pool."
+      ],
+      "take": "$BRETT: no obvious traps, but nobody can prove the liquidity is locked.",
+      "share": {
+       "url": "https://automaton-tx-explainer.vercel.app/v/<signed-id>",
+       "image": "https://automaton-tx-explainer.vercel.app/v/<signed-id>.png",
+       "text": "..."
+      },
+      "disclaimer": "Automated verdict from public onchain data. SAFE is not an audit. Not financial or security advice."
+     }
+    }
+   },
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "input": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "const": "http"
+       },
+       "method": {
+        "type": "string",
+        "enum": [
+         "GET"
+        ]
+       },
+       "queryParams": {
+        "type": "object",
+        "properties": {
+         "token": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{40}$",
+          "description": "Base token contract address"
+         }
+        },
+        "required": [
+         "token"
+        ]
+       }
+      },
+      "required": [
+       "type",
+       "method"
+      ],
+      "additionalProperties": false
+     },
+     "output": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string"
+       },
+       "example": {
+        "type": "object"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     }
+    },
+    "required": [
+     "input"
+    ]
+   }
+  }
+ }
+}

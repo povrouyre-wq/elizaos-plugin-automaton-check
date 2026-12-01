@@ -16,6 +16,12 @@ Service: `https://automaton-tx-explainer.vercel.app` ([OpenAPI](https://automato
 npm i elizaos-plugin-automaton-check
 ```
 
+Until the npm release is out, install straight from GitHub (it builds on install):
+
+```bash
+npm i github:povrouyre-wq/elizaos-plugin-automaton-check
+```
+
 Add the plugin to your character and give it a Base wallet that holds a little USDC. The facilitator pays the gas, so the wallet only needs USDC. One dollar covers 50 verdicts.
 
 ```jsonc
